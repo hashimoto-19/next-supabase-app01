@@ -24,7 +24,6 @@
 
 5. Authentication の設定
    - Email ログインは初期状態で使える
-   - Google ログインを使う場合は、Authentication → Providers で Google を有効にする
    - Authentication → URL Configuration の Redirect URLs に `http://localhost:3000/auth/callback` を追加する
 
 6. 起動して <http://localhost:3000> を開く
@@ -35,7 +34,7 @@
 
 ## できること
 
-- メール、または Google でログインする
+- メールアドレスでログインする
 - 自分のタスクを追加する
 - 完了 / 未完了を切り替える
 - タスクを削除する

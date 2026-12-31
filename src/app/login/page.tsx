@@ -1,4 +1,4 @@
-import { login, signInWithGoogle, signup } from "@/app/auth-actions";
+import { login, signup } from "@/app/auth-actions";
 
 export default async function LoginPage({
   searchParams,
@@ -23,7 +23,7 @@ export default async function LoginPage({
             ログイン
           </h1>
           <p className="text-zinc-600 dark:text-zinc-400">
-            自分のタスクだけを見るために、メールか Google でログインします。
+            自分のタスクだけを見るために、メールアドレスでログインします。
           </p>
         </header>
 
@@ -75,15 +75,6 @@ export default async function LoginPage({
               新規登録
             </button>
           </div>
-        </form>
-
-        <form action={signInWithGoogle}>
-          <button
-            type="submit"
-            className="h-12 w-full rounded-xl border border-zinc-200 bg-white font-medium text-zinc-950 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-50"
-          >
-            Google でログイン
-          </button>
         </form>
       </main>
     </div>

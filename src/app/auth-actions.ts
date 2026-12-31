@@ -81,23 +81,6 @@ export async function signup(formData: FormData) {
   redirect("/");
 }
 
-export async function signInWithGoogle() {
-  const supabase = await createClient();
-  const origin = await getOrigin();
-  const { data, error } = await supabase.auth.signInWithOAuth({
-    provider: "google",
-    options: {
-      redirectTo: `${origin}/auth/callback`,
-    },
-  });
-
-  if (error || !data.url) {
-    loginError("Google ログインを開始できませんでした。");
-  }
-
-  redirect(data.url);
-}
-
 export async function logout() {
   const supabase = await createClient();
   await supabase.auth.signOut();
