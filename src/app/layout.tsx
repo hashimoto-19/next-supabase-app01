@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "next-supabase-app01",
-  description: "Next.js と Supabase で作るアプリ",
+  title: "今日のタスク",
+  description: "日常のタスクを管理する簡易アプリ",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

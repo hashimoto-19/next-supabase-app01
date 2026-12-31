@@ -20,7 +20,7 @@ export async function createClient() {
           );
         } catch {
           // ページの描画中は Cookie を書けない。
-          // ログインを作るときは、proxy でセッションを更新する処理を足す。
+          // セッション更新は src/proxy.ts が行う。
         }
       },
     },

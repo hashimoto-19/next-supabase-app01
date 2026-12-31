@@ -1,6 +1,6 @@
 # next-supabase-app01
 
-Next.js と Supabase で作るアプリ。
+日常のタスクを管理する簡易アプリ。Next.js と Supabase で作っています。ログインした人は、自分のタスクだけを見られます。
 
 ## 準備
 
@@ -18,11 +18,28 @@ Next.js と Supabase で作るアプリ。
    cp .env.example .env.local
    ```
 
-4. 起動して <http://localhost:3000> を開く
+4. Supabase の SQL Editor で SQL を実行する
+   - まだ `tasks` テーブルがない場合: `supabase/schema.sql`
+   - すでにテーブルがある場合: `supabase/auth-migration.sql`
+
+5. Authentication の設定
+   - Email ログインは初期状態で使える
+   - Google ログインを使う場合は、Authentication → Providers で Google を有効にする
+   - Authentication → URL Configuration の Redirect URLs に `http://localhost:3000/auth/callback` を追加する
+
+6. 起動して <http://localhost:3000> を開く
 
    ```bash
    npm run dev
    ```
+
+## できること
+
+- メール、または Google でログインする
+- 自分のタスクを追加する
+- 完了 / 未完了を切り替える
+- タスクを削除する
+- 内容を Supabase の `tasks` テーブルに保存する
 
 ## Supabase の使い方
 
@@ -33,3 +50,4 @@ Next.js と Supabase で作るアプリ。
 
 - `.env.local` と secret / service_role キーは GitHub に上げない
 - Publishable key はブラウザから見えるため、テーブルには必ず RLS（行ごとのアクセス制限）を設定する
+- `tasks` はログインした本人の行だけ読み書きできる
