@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>今日のタスク — 全体の流れ</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f6f1e8;
+        --card: #fffdf8;
+        --ink: #1d2433;
+        --muted: #5b6475;
+        --line: #e4dccf;
+        --accent: #0f766e;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP",
+          sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.7;
+      }
+
+      main {
+        width: min(960px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 40px 0 72px;
+      }
+
+      h1,
+      h2 {
+        line-height: 1.3;
+      }
+
+      h1 {
+        margin: 0 0 12px;
+        font-size: 2rem;
+      }
+
+      h2 {
+        margin: 0 0 12px;
+        font-size: 1.35rem;
+      }
+
+      p,
+      li {
+        color: var(--ink);
+      }
+
+      nav {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 20px;
+        font-size: 0.95rem;
+      }
+
+      .lead {
+        margin: 0 0 28px;
+        color: var(--muted);
+        font-size: 1.05rem;
+      }
+
+      section {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 24px;
+        margin-bottom: 20px;
+      }
+
+      img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 16px;
+        border: 1px solid var(--line);
+        background: #fff;
+      }
+
+      ol,
+      ul {
+        margin: 16px 0 0;
+        padding-left: 1.3em;
+      }
+
+      li + li {
+        margin-top: 8px;
+      }
+
+      .note {
+        margin: 16px 0 0;
+        padding: 12px 14px;
+        border-radius: 12px;
+        background: #eef8f6;
+        color: #134e4a;
+      }
+
+      code,
+      a {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+
+      a {
+        color: var(--accent);
+      }
+
+      .places {
+        display: grid;
+        gap: 12px;
+        margin-top: 16px;
+      }
+
+      .place {
+        padding: 14px 16px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: #fff;
+      }
+
+      .place strong {
+        display: block;
+        margin-bottom: 4px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav>
+        <span>全体の流れ</span>
+        <a href="code.html">コードの解説</a>
+      </nav>
+
+      <h1>全体の流れ</h1>
+      <p class="lead">
+        アプリを作る、データを預ける、ログインを付ける、ネットに公開する。この順番で進めました。
+      </p>
+
+      <section>
+        <h2>1. やったこと</h2>
+        <img
+          src="images/app-journey-storyboard.jpg"
+          alt="タスクアプリ作成から公開までの8コマのイラスト"
+        />
+        <ol>
+          <li>パソコンで「今日のタスク」アプリを作った</li>
+          <li>Supabase に <code>tasks</code> テーブルを作った</li>
+          <li>
+            <code>.env.local</code> に接続情報を入れて、アプリと Supabase
+            をつないだ
+          </li>
+          <li>ログインを付けて、自分のタスクだけ見えるようにした</li>
+          <li>コードを GitHub に上げた。<code>.env.local</code> は上げていない</li>
+          <li>Vercel が GitHub のコードを読んで、サイトを公開した</li>
+          <li>公開アドレスを Supabase に登録した</li>
+          <li>公開サイトでログインできた</li>
+        </ol>
+        <p class="note">
+          イラストの7番は、住所の点が欠けて見えることがあります。正しい公開アドレスは
+          <a href="https://next-supabase-app01-hc3j.vercel.app"
+            >https://next-supabase-app01-hc3j.vercel.app</a
+          >
+          です。
+        </p>
+      </section>
+
+      <section>
+        <h2>2. サイトを開いたときの動き</h2>
+        <img
+          src="images/app-how-it-works.jpg"
+          alt="ブラウザ、Vercel、Supabase のつながりを示すイラスト"
+        />
+        <ol>
+          <li>ブラウザが Vercel 上のアプリを開く</li>
+          <li>アプリが Supabase に、今だれがログインしているかを聞く</li>
+          <li>ログイン中なら、その人のタスクだけを読み込む</li>
+          <li>タスクを追加すると、Supabase の表に1行増える</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>3. 置き場所は3つ</h2>
+        <img
+          src="images/app-three-places.jpg"
+          alt="自分のパソコン、GitHub、公開側の3つの置き場所を示すイラスト"
+        />
+        <div class="places">
+          <div class="place">
+            <strong>自分のパソコン</strong>
+            作っている場所です。<code>http://localhost:3000</code> と
+            <code>.env.local</code> があります。
+          </div>
+          <div class="place">
+            <strong>GitHub</strong>
+            コードの保管場所です。秘密の接続情報は置きません。
+          </div>
+          <div class="place">
+            <strong>公開側</strong>
+            Vercel がサイトを見せ、Supabase がログインとタスクを持ちます。
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

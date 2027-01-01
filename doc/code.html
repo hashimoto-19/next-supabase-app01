@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>今日のタスク — コードの解説</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f6f1e8;
+        --card: #fffdf8;
+        --ink: #1d2433;
+        --muted: #5b6475;
+        --line: #e4dccf;
+        --accent: #0f766e;
+        --code-bg: #1d2433;
+        --code-ink: #f4efe6;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP",
+          sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.7;
+      }
+
+      main {
+        width: min(960px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 40px 0 72px;
+      }
+
+      nav {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 20px;
+        font-size: 0.95rem;
+      }
+
+      h1,
+      h2,
+      h3 {
+        line-height: 1.3;
+      }
+
+      h1 {
+        margin: 0 0 12px;
+        font-size: 2rem;
+      }
+
+      h2 {
+        margin: 0 0 12px;
+        font-size: 1.35rem;
+      }
+
+      h3 {
+        margin: 20px 0 8px;
+        font-size: 1.05rem;
+      }
+
+      .lead {
+        margin: 0 0 28px;
+        color: var(--muted);
+        font-size: 1.05rem;
+      }
+
+      section {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 24px;
+        margin-bottom: 20px;
+      }
+
+      img {
+        display: block;
+        width: 100%;
+        height: auto;
+        margin: 12px 0 16px;
+        border-radius: 16px;
+        border: 1px solid var(--line);
+        background: #fff;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 8px;
+        font-size: 0.95rem;
+      }
+
+      th,
+      td {
+        border-bottom: 1px solid var(--line);
+        padding: 10px 8px;
+        text-align: left;
+        vertical-align: top;
+      }
+
+      th {
+        color: var(--muted);
+        font-weight: 600;
+      }
+
+      ol,
+      ul {
+        margin: 12px 0 0;
+        padding-left: 1.3em;
+      }
+
+      li + li {
+        margin-top: 8px;
+      }
+
+      pre {
+        overflow-x: auto;
+        margin: 12px 0 0;
+        padding: 14px 16px;
+        border-radius: 12px;
+        background: var(--code-bg);
+        color: var(--code-ink);
+        font-size: 0.86rem;
+        line-height: 1.55;
+      }
+
+      code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+
+      p code,
+      li code,
+      td code,
+      h2 code {
+        padding: 0.1em 0.35em;
+        border-radius: 6px;
+        background: #efe8db;
+      }
+
+      a {
+        color: var(--accent);
+      }
+
+      .file {
+        margin: 16px 0 0;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .note {
+        margin: 16px 0 0;
+        padding: 12px 14px;
+        border-radius: 12px;
+        background: #eef8f6;
+        color: #134e4a;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav>
+        <a href="index.html">全体の流れ</a>
+        <span>コードの解説</span>
+      </nav>
+
+      <h1>コードの解説</h1>
+      <p class="lead">
+        コードの役割は、「画面を出す」「ログインを確かめる」「自分のタスクだけ読み書きする」の3つです。
+      </p>
+
+      <section>
+        <h2>ファイルの地図</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>ファイル</th>
+              <th>役割</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>src/lib/supabase/env.ts</code></td>
+              <td>Supabase の住所と鍵を読む</td>
+            </tr>
+            <tr>
+              <td><code>src/proxy.ts</code></td>
+              <td>ページを開く前にログイン確認</td>
+            </tr>
+            <tr>
+              <td><code>src/app/login/page.tsx</code></td>
+              <td>ログイン画面</td>
+            </tr>
+            <tr>
+              <td><code>src/app/auth-actions.ts</code></td>
+              <td>ログイン / 新規登録 / ログアウト</td>
+            </tr>
+            <tr>
+              <td><code>src/app/page.tsx</code></td>
+              <td>タスク一覧の画面</td>
+            </tr>
+            <tr>
+              <td><code>src/lib/tasks.ts</code></td>
+              <td>タスクを読む</td>
+            </tr>
+            <tr>
+              <td><code>src/app/actions.ts</code></td>
+              <td>追加 / 完了 / 削除</td>
+            </tr>
+            <tr>
+              <td><code>supabase/schema.sql</code></td>
+              <td>表と「自分の行だけ」ルール</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <h2>ページを開いたときの流れ</h2>
+        <img
+          src="images/code-page-flow.jpg"
+          alt="ブラウザから proxy.ts、ログイン画面または page.tsx、Supabase へ進む流れ"
+        />
+        <ol>
+          <li>ブラウザがページを開く</li>
+          <li><code>src/proxy.ts</code> がログインしているか確かめる</li>
+          <li>未ログインなら <code>/login</code> へ送る</li>
+          <li>ログイン済みなら <code>src/app/page.tsx</code> が画面を作る</li>
+          <li>
+            <code>getCurrentUser()</code> と <code>getTasks()</code> が Supabase
+            に聞く
+          </li>
+        </ol>
+        <p class="note">
+          イラストの「だれか確認」は「誰がログインしているか確認」という意味です。ログイン状態は
+          Cookie に入っています。
+        </p>
+      </section>
+
+      <section>
+        <h2>1. 接続情報を読む</h2>
+        <p>
+          アプリは <code>.env.local</code> の2つの値で Supabase に繋ぎます。
+        </p>
+        <p class="file">src/lib/supabase/env.ts</p>
+        <pre><code>export function hasSupabaseEnv() {
+  return Boolean(
+    process.env.NEXT_PUBLIC_SUPABASE_URL &&
+      process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,
+  );
+}
+
+export function getSupabaseEnv() {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const publishableKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+
+  if (!url || !publishableKey) {
+    throw new Error(
+      "Supabase の接続情報がありません。...",
+    );
+  }
+
+  return { url, publishableKey };
+}</code></pre>
+        <p>
+          <code>NEXT_PUBLIC_</code> が付いているので、この2つはブラウザからも見えます。だから
+          GitHub には上げず、テーブル側で守りを固めています。Vercel
+          にも同じ名前で入れました。
+        </p>
+      </section>
+
+      <section>
+        <h2>2. ページを開く前にログイン確認</h2>
+        <p>
+          <code>src/proxy.ts</code> は、ほぼ全部のリクエストの手前で動きます。ログインしていなければ
+          <code>/login</code> へ送ります。
+        </p>
+        <p class="file">src/lib/supabase/proxy.ts</p>
+        <pre><code>const { data } = await supabase.auth.getClaims();
+const isLoggedIn = Boolean(data?.claims?.sub);
+const pathname = request.nextUrl.pathname;
+const isPublicPath =
+  pathname.startsWith("/login") || pathname.startsWith("/auth");
+
+if (!isLoggedIn && !isPublicPath) {
+  const url = request.nextUrl.clone();
+  url.pathname = "/login";
+  return copySessionCookies(NextResponse.redirect(url), supabaseResponse);
+}
+
+if (isLoggedIn && pathname.startsWith("/login")) {
+  const url = request.nextUrl.clone();
+  url.pathname = "/";
+}</code></pre>
+        <p>
+          公開サイトを開くとログイン画面になったのは、この処理です。
+        </p>
+      </section>
+
+      <section>
+        <h2>3. ログインする</h2>
+        <p>ログイン画面のボタンは、サーバー側の関数を呼びます。</p>
+        <p class="file">src/app/login/page.tsx</p>
+        <pre><code>&lt;button formAction={login}&gt;
+  ログイン
+&lt;/button&gt;</code></pre>
+        <p>
+          <code>login</code> はメールとパスワードを Supabase
+          に渡し、成功したらトップへ戻します。
+        </p>
+        <p class="file">src/app/auth-actions.ts</p>
+        <pre><code>const supabase = await createClient();
+const { error } = await supabase.auth.signInWithPassword({ email, password });
+
+if (error) {
+  loginError("ログインできませんでした。メールアドレスとパスワードを確認してください。");
+}
+
+redirect("/");</code></pre>
+        <p>
+          新規登録では確認メールの戻り先を作ります。だから Supabase に公開 URL の
+          <code>/auth/callback</code> を登録しました。
+        </p>
+        <pre><code>const origin = await getOrigin();
+const { data, error } = await supabase.auth.signUp({
+  email,
+  password,
+  options: {
+    emailRedirectTo: `${origin}/auth/callback`,
+  },
+});</code></pre>
+        <p>
+          「今だれか」は <code>getCurrentUser()</code> が見ます。
+          <code>claims.sub</code> がユーザー ID です。
+        </p>
+        <p class="file">src/lib/auth.ts</p>
+        <pre><code>const { data } = await supabase.auth.getClaims();
+const claims = data?.claims;
+
+if (!claims?.sub) {
+  return null;
+}
+
+return {
+  id: claims.sub,
+  email: typeof claims.email === "string" ? claims.email : null,
+};</code></pre>
+      </section>
+
+      <section>
+        <h2>4. タスク一覧を出す</h2>
+        <p>トップページは、ユーザーとタスクを同時に取ります。</p>
+        <p class="file">src/app/page.tsx</p>
+        <pre><code>export default async function Page() {
+  const [user, result] = await Promise.all([getCurrentUser(), getTasks()]);</code></pre>
+        <p>
+          読む処理は <code>getTasks()</code> です。接続情報がない、未ログイン、失敗、成功、のどれかを返します。
+        </p>
+        <p class="file">src/lib/tasks.ts</p>
+        <pre><code>const supabase = await createClient();
+const { data, error } = await supabase
+  .from("tasks")
+  .select("id, title, is_done, created_at")
+  .order("is_done", { ascending: true })
+  .order("created_at", { ascending: false });</code></pre>
+        <p>
+          ここには <code>user_id</code> の絞り込みが書いてありません。Supabase
+          側のルールが「自分の行だけ」にしているからです。
+        </p>
+        <p>画面側は、追加・完了・削除をそれぞれフォームで送ります。</p>
+        <pre><code>&lt;form action={createTask}&gt;
+  &lt;input name="title" /&gt;
+&lt;/form&gt;</code></pre>
+      </section>
+
+      <section>
+        <h2>5. 追加・完了・削除</h2>
+        <img
+          src="images/code-add-task.jpg"
+          alt="追加ボタンから createTask、ログイン確認、保存、一覧更新までの5ステップ"
+        />
+        <p>どれも最初にログイン確認をします。未ログインなら <code>/login</code> へ戻します。</p>
+        <p class="file">src/app/actions.ts</p>
+        <pre><code>async function requireUser() {
+  const user = await getCurrentUser();
+
+  if (!user) {
+    redirect("/login");
+  }
+
+  return user;
+}</code></pre>
+        <p>追加では、ログイン中の人の ID を付けて保存します。</p>
+        <pre><code>export async function createTask(formData: FormData) {
+  const user = await requireUser();
+  const title = readTitle(formData);
+  const supabase = await createClient();
+  const { error } = await supabase
+    .from("tasks")
+    .insert({ title, user_id: user.id });</code></pre>
+        <p>
+          完了と削除は、タスク ID だけでなく <code>user_id</code>
+          でも絞ります。他人のタスクは触れません。
+        </p>
+        <pre><code>const { error } = await supabase
+  .from("tasks")
+  .update({ is_done: !isDone })
+  .eq("id", id)
+  .eq("user_id", user.id);</code></pre>
+        <p>
+          終わったら <code>revalidatePath("/")</code> でトップを取り直し、画面を最新にします。
+        </p>
+      </section>
+
+      <section>
+        <h2>6. データベース側の守り</h2>
+        <p>表には「誰のタスクか」を入れる <code>user_id</code> があります。</p>
+        <p class="file">supabase/schema.sql</p>
+        <pre><code>create table if not exists public.tasks (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null default auth.uid() references auth.users (id) on delete cascade,
+  title text not null check (char_length(trim(title)) &gt; 0),
+  is_done boolean not null default false,
+  created_at timestamptz not null default now()
+);</code></pre>
+        <p>さらに RLS で、ログインした本人の行だけ許可します。読むときの例です。</p>
+        <pre><code>create policy "tasks_select_own"
+  on public.tasks
+  for select
+  to authenticated
+  using (auth.uid() = user_id);</code></pre>
+        <p>
+          アプリのコードと、このデータベースのルールが両方あるので、自分のタスクだけが見えます。
+        </p>
+      </section>
+
+      <section>
+        <h2>1回の操作で起きること</h2>
+        <p>「牛乳を買う」を追加するとき:</p>
+        <ol>
+          <li><code>page.tsx</code> のフォームが <code>createTask</code> を呼ぶ</li>
+          <li><code>requireUser()</code> がログイン中か確かめる</li>
+          <li><code>insert({ title, user_id })</code> で Supabase に1行足す</li>
+          <li>RLS が「その <code>user_id</code> は本人か」を見る</li>
+          <li>トップページを取り直して一覧に出す</li>
+        </ol>
+        <p class="note">
+          公開したあとも、動いているコードは同じです。変わったのは、接続情報を Vercel
+          に置いたことと、Supabase に公開 URL を教えたことです。
+        </p>
+      </section>
+    </main>
+  </body>
+</html>
